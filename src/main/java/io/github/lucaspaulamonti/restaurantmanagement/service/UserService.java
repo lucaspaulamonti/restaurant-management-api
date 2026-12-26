@@ -18,6 +18,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Locale;
 
 @Service
 @RequiredArgsConstructor
@@ -31,14 +32,15 @@ public class UserService {
         validator.validate(dto.getPassword(), dto.getUsername(), dto.getEmail());
 
         UserEntity user = mapper.forUserEntity(dto);
+        user.setEmail(dto.getEmail().toLowerCase(Locale.ROOT));
         user.setPassword(encoder.encode(dto.getPassword()));
         user.getAddress().setUser(user);
 
         try {
             return mapper.forResponseDTO(repository.save(user));
         } catch (DataIntegrityViolationException e) {
-            if (repository.existsByEmail(dto.getEmail())) {
-                throw new EmailAlreadyExistsException(dto.getEmail());
+            if (repository.existsByEmail(user.getEmail())) {
+                throw new EmailAlreadyExistsException(user.getEmail());
             }
             if (repository.existsByUsername(dto.getUsername())) {
                 throw new UsernameAlreadyExistsException(dto.getUsername());
@@ -62,7 +64,7 @@ public class UserService {
 
     public UserResponseDTO findUserByEmail(String email){
         return mapper.forResponseDTO(
-                repository.findByEmail(email)
+                repository.findByEmail(email.toLowerCase(Locale.ROOT))
                         .orElseThrow(() -> new UserNotFoundException(email))
         );
     }
