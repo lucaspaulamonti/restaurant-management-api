@@ -13,7 +13,7 @@ Security updates and vulnerability fixes will be applied to the latest developme
 
 ## Reporting a Vulnerability
 
-If you discover a potential security vulnerability, please report it privately to the project maintainers.
+If you discover a potential security vulnerability, please report it privately to the project maintainers through [GitHub private vulnerability reporting](https://github.com/lucaspaulamonti/restaurant-management-api/security/advisories/new).
 
 Do not disclose security vulnerabilities through public GitHub issues or pull requests.
 

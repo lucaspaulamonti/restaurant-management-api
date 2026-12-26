@@ -35,7 +35,7 @@ Keep branches **short-lived**, ideally lasting from a few hours to a few days. L
 ### Commit Message Convention (Conventional Commits)
 
 ```text
-<type> <optional-scope> <imperative subject, up to 72 characters>
+<type>(<optional-scope>): <imperative subject, up to 72 characters>
 
 <optional body: what and why, not how>
 ```

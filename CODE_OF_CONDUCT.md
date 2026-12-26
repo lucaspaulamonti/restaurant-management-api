@@ -54,7 +54,7 @@ All reports will be handled with discretion and reviewed objectively.
 
 ## 5. Reporting
 
-Instances of unacceptable behavior should be reported privately to the project maintainers.
+Instances of unacceptable behavior should be reported privately to the project maintainers at [lucaspaulamonti@outlook.com](mailto:lucaspaulamonti@outlook.com).
 
 Reports should include relevant details to help assess the situation. Retaliation against anyone reporting a concern in good faith will not be tolerated.
 
