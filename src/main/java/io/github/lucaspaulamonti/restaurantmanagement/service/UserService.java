@@ -5,6 +5,7 @@ import io.github.lucaspaulamonti.restaurantmanagement.dto.UserRequestDTO;
 import io.github.lucaspaulamonti.restaurantmanagement.dto.UserResponseDTO;
 import io.github.lucaspaulamonti.restaurantmanagement.exception.EmailAlreadyExistsException;
 import io.github.lucaspaulamonti.restaurantmanagement.exception.InvalidCurrentPasswordException;
+import io.github.lucaspaulamonti.restaurantmanagement.exception.SamePasswordException;
 import io.github.lucaspaulamonti.restaurantmanagement.exception.UserNotFoundException;
 import io.github.lucaspaulamonti.restaurantmanagement.exception.UsernameAlreadyExistsException;
 import io.github.lucaspaulamonti.restaurantmanagement.mapper.UserMapper;
@@ -82,6 +83,12 @@ public class UserService {
         }
     }
 
+    private void verifyNewPasswordIsDifferent(String newPassword, String encodedPassword){
+        if (encoder.matches(newPassword, encodedPassword)) {
+            throw new SamePasswordException();
+        }
+    }
+
     @Transactional
     public void changePassword(Long id, ChangePasswordRequestDTO dto){
         UserEntity user = repository.findById(id)
@@ -89,6 +96,7 @@ public class UserService {
 
         verifyCurrentPassword(dto.getCurrentPassword(), user.getPassword());
         validator.validate(dto.getNewPassword(), user.getUsername(), user.getEmail());
+        verifyNewPasswordIsDifferent(dto.getNewPassword(), user.getPassword());
 
         user.setPassword(encoder.encode(dto.getNewPassword()));
     }

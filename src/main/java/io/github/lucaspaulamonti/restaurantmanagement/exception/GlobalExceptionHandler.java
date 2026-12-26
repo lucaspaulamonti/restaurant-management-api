@@ -72,4 +72,9 @@ public class GlobalExceptionHandler {
     public ProblemDetail handleInvalidCurrentPassword(InvalidCurrentPasswordException e) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, e.getMessage());
     }
+
+    @ExceptionHandler(SamePasswordException.class)
+    public ProblemDetail handleSamePassword(SamePasswordException e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, e.getMessage());
+    }
 }
