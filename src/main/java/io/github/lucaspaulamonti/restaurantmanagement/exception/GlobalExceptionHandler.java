@@ -48,6 +48,16 @@ public class GlobalExceptionHandler {
         return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, e.getMessage());
     }
 
+    @ExceptionHandler(PasswordTooShortException.class)
+    public ProblemDetail handlePasswordTooShort(PasswordTooShortException e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, e.getMessage());
+    }
+
+    @ExceptionHandler(CommonPasswordException.class)
+    public ProblemDetail handleCommonPassword(CommonPasswordException e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, e.getMessage());
+    }
+
     @ExceptionHandler(InvalidUserTypeException.class)
     public ProblemDetail handleInvalidUserType(InvalidUserTypeException e) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, e.getMessage());

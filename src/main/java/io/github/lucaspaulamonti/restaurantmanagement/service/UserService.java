@@ -5,20 +5,18 @@ import io.github.lucaspaulamonti.restaurantmanagement.dto.UserRequestDTO;
 import io.github.lucaspaulamonti.restaurantmanagement.dto.UserResponseDTO;
 import io.github.lucaspaulamonti.restaurantmanagement.exception.EmailAlreadyExistsException;
 import io.github.lucaspaulamonti.restaurantmanagement.exception.InvalidCurrentPasswordException;
-import io.github.lucaspaulamonti.restaurantmanagement.exception.PasswordRequiredException;
-import io.github.lucaspaulamonti.restaurantmanagement.exception.PasswordTooLongException;
 import io.github.lucaspaulamonti.restaurantmanagement.exception.UserNotFoundException;
 import io.github.lucaspaulamonti.restaurantmanagement.exception.UsernameAlreadyExistsException;
 import io.github.lucaspaulamonti.restaurantmanagement.mapper.UserMapper;
 import io.github.lucaspaulamonti.restaurantmanagement.entity.UserEntity;
 import io.github.lucaspaulamonti.restaurantmanagement.repository.UserRepository;
+import io.github.lucaspaulamonti.restaurantmanagement.validator.PasswordValidator;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 @Service
@@ -27,9 +25,10 @@ public class UserService {
     private final UserRepository repository;
     private final UserMapper mapper;
     private final PasswordEncoder encoder;
+    private final PasswordValidator validator;
 
     public UserResponseDTO saveUser(UserRequestDTO dto){
-        validateNewPassword(dto.getPassword());
+        validator.validate(dto.getPassword(), dto.getUsername(), dto.getEmail());
 
         UserEntity user = mapper.forUserEntity(dto);
         user.setPassword(encoder.encode(dto.getPassword()));
@@ -75,20 +74,9 @@ public class UserService {
         repository.delete(user);
     }
 
-    private void validateCurrentPassword(String currentPassword, String encodedPassword){
+    private void verifyCurrentPassword(String currentPassword, String encodedPassword){
         if (currentPassword == null || !encoder.matches(currentPassword, encodedPassword)) {
             throw new InvalidCurrentPasswordException();
-        }
-    }
-
-    private void validateNewPassword(String newPassword){
-        final int bcryptMaxBytes = 72;
-
-        if (newPassword == null || newPassword.isBlank()) {
-            throw new PasswordRequiredException();
-        }
-        if (newPassword.getBytes(StandardCharsets.UTF_8).length > bcryptMaxBytes) {
-            throw new PasswordTooLongException(bcryptMaxBytes);
         }
     }
 
@@ -97,8 +85,8 @@ public class UserService {
         UserEntity user = repository.findById(id)
                 .orElseThrow(() -> new UserNotFoundException(id));
 
-        validateCurrentPassword(dto.getCurrentPassword(), user.getPassword());
-        validateNewPassword(dto.getNewPassword());
+        verifyCurrentPassword(dto.getCurrentPassword(), user.getPassword());
+        validator.validate(dto.getNewPassword(), user.getUsername(), user.getEmail());
 
         user.setPassword(encoder.encode(dto.getNewPassword()));
     }
