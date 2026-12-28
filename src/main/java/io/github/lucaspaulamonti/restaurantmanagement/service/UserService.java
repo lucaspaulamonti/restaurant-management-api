@@ -5,6 +5,7 @@ import io.github.lucaspaulamonti.restaurantmanagement.dto.UpdateUserRequestDTO;
 import io.github.lucaspaulamonti.restaurantmanagement.dto.UserRequestDTO;
 import io.github.lucaspaulamonti.restaurantmanagement.dto.UserResponseDTO;
 import io.github.lucaspaulamonti.restaurantmanagement.exception.EmailAlreadyExistsException;
+import io.github.lucaspaulamonti.restaurantmanagement.exception.EmailNotFoundException;
 import io.github.lucaspaulamonti.restaurantmanagement.exception.InvalidCurrentPasswordException;
 import io.github.lucaspaulamonti.restaurantmanagement.exception.SamePasswordException;
 import io.github.lucaspaulamonti.restaurantmanagement.exception.UserNotFoundException;
@@ -69,7 +70,7 @@ public class UserService {
     public UserResponseDTO findUserByEmail(String email){
         return mapper.forResponseDTO(
                 repository.findByEmail(email.toLowerCase(Locale.ROOT))
-                        .orElseThrow(() -> new UserNotFoundException(email))
+                        .orElseThrow(() -> new EmailNotFoundException(email))
         );
     }
 
