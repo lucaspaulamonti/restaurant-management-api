@@ -29,12 +29,17 @@ public class UserController {
         return ResponseEntity.ok(service.findUserById(id));
     }
 
-    @GetMapping(params = "email")
+    @GetMapping(params = "username")
+    public ResponseEntity<UserResponseDTO> findUserByUsername(@RequestParam("username") String username){
+        return ResponseEntity.ok(service.findUserByUsername(username));
+    }
+
+    @GetMapping(params = {"email", "!username"})
     public ResponseEntity<UserResponseDTO> findUserByEmail(@RequestParam("email") String email){
         return ResponseEntity.ok(service.findUserByEmail(email));
     }
 
-    @GetMapping(params = {"name", "!email"})
+    @GetMapping(params = {"name", "!username", "!email"})
     public ResponseEntity<List<UserResponseDTO>> findUsersByName(@RequestParam("name") String name){
         return ResponseEntity.ok(service.findUsersByName(name));
     }

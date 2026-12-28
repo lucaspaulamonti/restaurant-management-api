@@ -9,6 +9,7 @@ import io.github.lucaspaulamonti.restaurantmanagement.exception.InvalidCurrentPa
 import io.github.lucaspaulamonti.restaurantmanagement.exception.SamePasswordException;
 import io.github.lucaspaulamonti.restaurantmanagement.exception.UserNotFoundException;
 import io.github.lucaspaulamonti.restaurantmanagement.exception.UsernameAlreadyExistsException;
+import io.github.lucaspaulamonti.restaurantmanagement.exception.UsernameNotFoundException;
 import io.github.lucaspaulamonti.restaurantmanagement.mapper.UserMapper;
 import io.github.lucaspaulamonti.restaurantmanagement.entity.UserEntity;
 import io.github.lucaspaulamonti.restaurantmanagement.repository.UserRepository;
@@ -69,6 +70,13 @@ public class UserService {
         return mapper.forResponseDTO(
                 repository.findByEmail(email.toLowerCase(Locale.ROOT))
                         .orElseThrow(() -> new UserNotFoundException(email))
+        );
+    }
+
+    public UserResponseDTO findUserByUsername(String username){
+        return mapper.forResponseDTO(
+                repository.findByUsername(username)
+                        .orElseThrow(() -> new UsernameNotFoundException(username))
         );
     }
 
