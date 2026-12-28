@@ -72,6 +72,12 @@ public class UserService {
         );
     }
 
+    public List<UserResponseDTO> findUsersByName(String name){
+        return mapper.forListUserResponseDTO(
+                repository.findByNameContainingIgnoreCase(name)
+        );
+    }
+
     public UserResponseDTO updateUser(Long id, UpdateUserRequestDTO dto){
         UserEntity user = repository.findById(id)
                 .orElseThrow(() -> new UserNotFoundException(id));

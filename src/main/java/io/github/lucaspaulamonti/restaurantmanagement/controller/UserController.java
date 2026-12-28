@@ -34,6 +34,11 @@ public class UserController {
         return ResponseEntity.ok(service.findUserByEmail(email));
     }
 
+    @GetMapping(params = {"name", "!email"})
+    public ResponseEntity<List<UserResponseDTO>> findUsersByName(@RequestParam("name") String name){
+        return ResponseEntity.ok(service.findUsersByName(name));
+    }
+
     @GetMapping
     public ResponseEntity<List<UserResponseDTO>> findAllUsers(){
         return ResponseEntity.ok(service.findAllUsers());
