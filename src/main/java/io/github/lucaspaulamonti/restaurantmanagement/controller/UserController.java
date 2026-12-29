@@ -32,27 +32,12 @@ public class UserController implements UserControllerDocs {
     }
 
     @Override
-    @GetMapping(params = "username")
-    public ResponseEntity<UserResponseDTO> findUserByUsername(@RequestParam("username") String username){
-        return ResponseEntity.ok(service.findUserByUsername(username));
-    }
-
-    @Override
-    @GetMapping(params = {"email", "!username"})
-    public ResponseEntity<UserResponseDTO> findUserByEmail(@RequestParam("email") String email){
-        return ResponseEntity.ok(service.findUserByEmail(email));
-    }
-
-    @Override
-    @GetMapping(params = {"name", "!username", "!email"})
-    public ResponseEntity<List<UserResponseDTO>> findUsersByName(@RequestParam("name") String name){
-        return ResponseEntity.ok(service.findUsersByName(name));
-    }
-
-    @Override
     @GetMapping
-    public ResponseEntity<List<UserResponseDTO>> findAllUsers(){
-        return ResponseEntity.ok(service.findAllUsers());
+    public ResponseEntity<List<UserResponseDTO>> findUsers(
+            @RequestParam(name = "username", required = false) String username,
+            @RequestParam(name = "email", required = false) String email,
+            @RequestParam(name = "name", required = false) String name){
+        return ResponseEntity.ok(service.findUsers(username, email, name));
     }
 
     @Override

@@ -5,18 +5,18 @@ import io.github.lucaspaulamonti.restaurantmanagement.dto.UpdateUserRequestDTO;
 import io.github.lucaspaulamonti.restaurantmanagement.dto.UserRequestDTO;
 import io.github.lucaspaulamonti.restaurantmanagement.dto.UserResponseDTO;
 import io.github.lucaspaulamonti.restaurantmanagement.exception.EmailAlreadyExistsException;
-import io.github.lucaspaulamonti.restaurantmanagement.exception.EmailNotFoundException;
 import io.github.lucaspaulamonti.restaurantmanagement.exception.InvalidCurrentPasswordException;
 import io.github.lucaspaulamonti.restaurantmanagement.exception.SamePasswordException;
 import io.github.lucaspaulamonti.restaurantmanagement.exception.UserNotFoundException;
 import io.github.lucaspaulamonti.restaurantmanagement.exception.UsernameAlreadyExistsException;
-import io.github.lucaspaulamonti.restaurantmanagement.exception.UsernameNotFoundException;
 import io.github.lucaspaulamonti.restaurantmanagement.mapper.UserMapper;
 import io.github.lucaspaulamonti.restaurantmanagement.entity.UserEntity;
 import io.github.lucaspaulamonti.restaurantmanagement.repository.UserRepository;
 import io.github.lucaspaulamonti.restaurantmanagement.validator.PasswordValidator;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.domain.Example;
+import org.springframework.data.domain.ExampleMatcher;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -54,12 +54,6 @@ public class UserService {
         }
     }
 
-    public List<UserResponseDTO> findAllUsers(){
-        return mapper.forListUserResponseDTO(
-                repository.findAll()
-        );
-    }
-
     public UserResponseDTO findUserById(Long id){
         return mapper.forResponseDTO(
                 repository.findById(id)
@@ -67,23 +61,17 @@ public class UserService {
         );
     }
 
-    public UserResponseDTO findUserByEmail(String email){
-        return mapper.forResponseDTO(
-                repository.findByEmail(email.toLowerCase(Locale.ROOT))
-                        .orElseThrow(() -> new EmailNotFoundException(email))
-        );
-    }
+    public List<UserResponseDTO> findUsers(String username, String email, String name){
+        UserEntity filter = new UserEntity();
+        filter.setUsername(username);
+        filter.setEmail(email == null ? null : email.toLowerCase(Locale.ROOT));
+        filter.setName(name);
 
-    public UserResponseDTO findUserByUsername(String username){
-        return mapper.forResponseDTO(
-                repository.findByUsername(username)
-                        .orElseThrow(() -> new UsernameNotFoundException(username))
-        );
-    }
+        ExampleMatcher matcher = ExampleMatcher.matching()
+                .withMatcher("name", match -> match.contains().ignoreCase());
 
-    public List<UserResponseDTO> findUsersByName(String name){
         return mapper.forListUserResponseDTO(
-                repository.findByNameContainingIgnoreCase(name)
+                repository.findAll(Example.of(filter, matcher))
         );
     }
 

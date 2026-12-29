@@ -58,28 +58,11 @@ public interface UserControllerDocs {
     ResponseEntity<UserResponseDTO> findUserById(Long id);
 
     @Operation(
-            summary = "Find a user by username",
-            description = "Returns the user with the exact username."
+            summary = "Find users",
+            description = "Returns the users matching all the given filters, or all users when no filter is given. Username and email match exactly, name matches partially."
     )
-    ResponseEntity<UserResponseDTO> findUserByUsername(String username);
-
-    @Operation(
-            summary = "Find a user by email",
-            description = "Returns the user with the given email."
-    )
-    ResponseEntity<UserResponseDTO> findUserByEmail(String email);
-
-    @Operation(
-            summary = "Search users by name",
-            description = "Returns the users whose name contains the given text."
-    )
-    ResponseEntity<List<UserResponseDTO>> findUsersByName(String name);
-
-    @Operation(
-            summary = "List all users",
-            description = "Returns all users when no filter is given."
-    )
-    ResponseEntity<List<UserResponseDTO>> findAllUsers();
+    @ApiResponse(responseCode = "200", description = "List of matching users, empty when there are none")
+    ResponseEntity<List<UserResponseDTO>> findUsers(String username, String email, String name);
 
     @Operation(
             summary = "Update a user",
