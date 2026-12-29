@@ -4,6 +4,7 @@ import io.github.lucaspaulamonti.restaurantmanagement.dto.LoginRequestDTO;
 import io.github.lucaspaulamonti.restaurantmanagement.dto.LoginResponseDTO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.ExampleObject;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -24,7 +25,12 @@ public interface AuthControllerDocs {
             description = "Invalid username or password",
             content = @Content(
                     mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
-                    schema = @Schema(implementation = ProblemDetail.class)
+                    schema = @Schema(implementation = ProblemDetail.class),
+                    examples = @ExampleObject(
+                            value = """
+                                    {"title": "Unauthorized", "status": 401, "detail": "Invalid username or password"}
+                                    """
+                    )
             )
     )
     ResponseEntity<LoginResponseDTO> login(LoginRequestDTO dto);
