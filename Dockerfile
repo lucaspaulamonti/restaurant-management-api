@@ -5,7 +5,8 @@ WORKDIR /app
 COPY gradlew settings.gradle build.gradle ./
 COPY gradle gradle
 COPY src src
-RUN ./gradlew bootJar --no-daemon
+# Cache Gradle and dependencies between builds
+RUN --mount=type=cache,target=/root/.gradle ./gradlew bootJar --no-daemon
 
 # Runtime stage
 FROM eclipse-temurin:21-jre
