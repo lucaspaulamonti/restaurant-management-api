@@ -47,6 +47,7 @@ Keep branches **short-lived**, ideally lasting from a few hours to a few days. L
 | `docs` | Documentation changes only |
 | `test` | Adding or modifying tests |
 | `refactor` | Code changes that do not alter behavior |
+| `perf` | Performance improvements |
 | `chore` | Build, dependencies, configuration, and auxiliary files |
 | `style` | Formatting changes with no impact on logic |
 
