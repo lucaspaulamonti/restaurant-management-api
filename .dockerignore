@@ -1,0 +1,38 @@
+# Environment variables
+.env
+
+# Git
+.git/
+.gitignore
+.github/
+
+# Gradle
+.gradle/
+build/
+
+# IDE files
+.apt_generated/
+.classpath
+.factorypath
+.idea/
+.project
+.settings/
+.vscode/
+bin/
+out/
+
+# Docker
+.dockerignore
+Dockerfile
+compose.yaml
+
+# Documentation and API collections
+*.md
+LICENSE
+postman/
+
+# Claude Code
+.claude/
+
+# macOS system files
+.DS_Store
